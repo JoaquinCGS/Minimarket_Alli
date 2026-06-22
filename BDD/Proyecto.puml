@@ -1,0 +1,32 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor LightBlue
+  BorderColor DarkBlue
+}
+skinparam actor {
+  BackgroundColor Gold
+  BorderColor Black
+}
+
+actor "Administrador / Cajero" as Admin
+
+rectangle "Minimarket Alli v2.0 - Proceso Refinado" {
+  usecase "Registrar Venta Digital" as UC1
+  usecase "Consultar Catálogo e Inventario" as UC2
+  usecase "Gestionar Stock (Reponer/Crear)" as UC3
+  usecase "Ver Caja y Flujo de Transacciones" as UC4
+  usecase "Emitir Alerta (Stock Crítico / Error)" as UC5
+  usecase "Exportar Historial a Excel (Sprint 3)" as UC6
+
+  Admin --> UC1
+  Admin --> UC2
+  Admin --> UC3
+  Admin --> UC4
+  Admin --> UC6
+
+  UC1 <.. UC5 : <<extend>>
+  UC3 ..> UC2 : <<include>>
+}
+@enduml
